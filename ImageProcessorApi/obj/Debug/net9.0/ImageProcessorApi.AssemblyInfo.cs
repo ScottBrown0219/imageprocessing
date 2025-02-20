@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ImageProcessorApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+50af110027736c951a466ce79d91ca80bb98d8a4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c127524dc2e17913d0d073ebc4e5e752e2b01fcc")]
 [assembly: System.Reflection.AssemblyProductAttribute("ImageProcessorApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ImageProcessorApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

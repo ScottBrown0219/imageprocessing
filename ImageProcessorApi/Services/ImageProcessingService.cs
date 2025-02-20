@@ -49,7 +49,7 @@ public class ImageProcessingService
                             Cv2.CvtColor(src, gray, ColorConversionCodes.BGR2GRAY);
 
                             // Apply Gaussian blur to reduce noise
-                            Cv2.GaussianBlur(gray, gray, new CvSize(17, 17), 0);
+                            Cv2.GaussianBlur(gray, gray, new CvSize(11, 11), 0);
 
                             // Apply adaptive thresholding
                             Mat dst = new Mat();    
@@ -62,7 +62,7 @@ public class ImageProcessingService
                             double minDist = src.Rows / 8;     // Minimum distance between circle centers
                             int param1 = 50;                // Canny edge detection upper threshold (if applicable)
                             int param2 = 30;                // Circle center detection threshold
-                            int minRadius = 500;                // Minimum radius
+                            int minRadius = 300;                // Minimum radius
                             int maxRadius = 0;                 // Maximum radius (0 = no limit)
 
                             CircleSegment[] circles = Cv2.HoughCircles(
@@ -70,12 +70,53 @@ public class ImageProcessingService
                                 param1, param2, minRadius, maxRadius
                             );
 
-                            if (circles != null && circles.Length > 0)
+                            Mat cdst = new Mat();
+                            Mat cdst_copy = new Mat();
+                            src.CopyTo(cdst); // Copy source to color destination
+                            src.CopyTo(cdst_copy); // Copy source to color destination
+
+                            // 4. Process Detected Circles
+                            if (circles.Length > 0)
                             {
-                                string resultsString = $"Success Detected!";
-                                Console.WriteLine(resultsString);
+                                // a. Get Circle Information (assuming you want the first detected circle)
+                                CircleSegment firstCircle = circles[0]; // Or implement a selection method (e.g., largest circle)
+
+                                CvPoint center = new CvPoint(firstCircle.Center.X, firstCircle.Center.Y);
+                                int radius = (int)firstCircle.Radius;
+
+                                Console.WriteLine($"Center: ({center.X}, {center.Y})");
+                                Console.WriteLine($"Radius: {radius}");
+
+                                // b. Draw Circle and Center (optional)
+                                Cv2.Circle(cdst, center, radius, Scalar.Red, 2); // Draw circle outline
+                                Cv2.Circle(cdst, center, 3, Scalar.Blue, -1);  // Draw filled center
+
+                                //Draw Edges
+                                Cv2.CvtColor(edges, cdst_copy, ColorConversionCodes.GRAY2BGR);
+                                Cv2.Circle(cdst_copy, center, radius, Scalar.Red, 2); // Draw circle outline
+                                Cv2.Circle(cdst_copy, center, 3, Scalar.Blue, -1);  // Draw filled center
+
+                                // 5. Display or Save Image
+                                //Cv2.ImShow("Detected Circle", cdst);
+                                //Cv2.WaitKey(0);
+                                //Cv2.DestroyAllWindows();
+
+                                //Cv2.ImShow("Detected Edges", cdst_copy);
+                                //Cv2.WaitKey(0);
+                                //Cv2.DestroyAllWindows();
+
+                                // Save the image
+                                string outputImagePath = "circle_detected.jpg"; // Or any other format
+                                Cv2.ImWrite(outputImagePath, cdst);
+                                Console.WriteLine($"Image saved to {outputImagePath}");
+                                Console.WriteLine($"circles number {circles.Length}");
+
                             }
-                            return edges.ToBytes(".jpg");
+                            else
+                            {
+                                Console.WriteLine("No circles detected.");
+                            }
+                            return cdst_copy.ToBytes(".jpg");
 
                             // Detect circles using Hough Circle Transform
                             /*CircleSegment[] circles = Cv2.HoughCircles(
