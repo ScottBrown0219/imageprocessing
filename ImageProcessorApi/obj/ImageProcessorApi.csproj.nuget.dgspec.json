@@ -1,25 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "E:\\Project\\.Net Core\\opencv_.Net Core\\Project\\ImageProcessorApi\\ImageProcessorApi.csproj": {}
+    "D:\\work\\.NET\\New folder\\ImageProcessing\\ImageProcessorApi\\ImageProcessorApi.csproj": {}
   },
   "projects": {
-    "E:\\Project\\.Net Core\\opencv_.Net Core\\Project\\ImageProcessorApi\\ImageProcessorApi.csproj": {
+    "D:\\work\\.NET\\New folder\\ImageProcessing\\ImageProcessorApi\\ImageProcessorApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\Project\\.Net Core\\opencv_.Net Core\\Project\\ImageProcessorApi\\ImageProcessorApi.csproj",
+        "projectUniqueName": "D:\\work\\.NET\\New folder\\ImageProcessing\\ImageProcessorApi\\ImageProcessorApi.csproj",
         "projectName": "ImageProcessorApi",
-        "projectPath": "E:\\Project\\.Net Core\\opencv_.Net Core\\Project\\ImageProcessorApi\\ImageProcessorApi.csproj",
+        "projectPath": "D:\\work\\.NET\\New folder\\ImageProcessing\\ImageProcessorApi\\ImageProcessorApi.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "E:\\Project\\.Net Core\\opencv_.Net Core\\Project\\ImageProcessorApi\\obj\\",
+        "outputPath": "D:\\work\\.NET\\New folder\\ImageProcessing\\ImageProcessorApi\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -38,7 +44,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net9.0": {
@@ -84,7 +90,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

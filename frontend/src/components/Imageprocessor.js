@@ -1,14 +1,20 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import './App.css';
+import { CloudUpload } from "@mui/material";
 
-function App() {
+function Imageprocessor() {
     const [selectedImage, setSelectedImage] = useState(null);
     const [processedImage, setProcessedImage] = useState(null);
+    const [imagePreview, setImagePreview] = useState(null);
 
     const handleImageChange = (event) => {
-        setSelectedImage(event.target.files[0]);
+        const file = event.target.files[0];
+        setSelectedImage(file);
         setProcessedImage(null); // Clear the previous processed image
+
+        // Create a URL for the selected image to display it
+        const imagePreviewURL = URL.createObjectURL(file);
+        setImagePreview(imagePreviewURL);
     };
 
     const handleUpload = async () => {
@@ -40,25 +46,32 @@ function App() {
 
     return (
         <div className="App">
-            <h1>Image Processor</h1>
-            <input type="file" onChange={handleImageChange} />
-            <button onClick={handleUpload} disabled={!selectedImage}>Upload and Process</button>
-            {selectedImage && (
-                <div>
-                    <h2>selected Image</h2>
-                    <img src={selectedImage} alt="selected"/>
-                </div>
-            )}
-            
+            <div>
+                <h1>Image Processor</h1>
+                
+                <input type="file" onChange={handleImageChange} />
+                <button onClick={handleUpload} disabled={!selectedImage}>Upload and Process</button>
+            </div>
+            <div className='show'>
+                {imagePreview && (
+                    <div>
+                        <h2>Selected Image</h2>
+                        <img src={imagePreview} alt="Selected" />
+                    </div>
+                )}
 
-            {processedImage && (
-                <div>
-                    <h2>Processed Image</h2>
-                    <img src={processedImage} alt="Processed"/>
-                </div>
-            )}
+                {processedImage && (
+                    <div>
+                        <h2>Processed Image</h2>
+                        <img src={processedImage} alt="Processed" />
+                    </div>
+                )}
+            </div>
+
+
+
         </div>
     );
 }
 
-export default App;
+export default Imageprocessor;

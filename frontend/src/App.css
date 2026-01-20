@@ -14,3 +14,7 @@ img {
   border: 1px solid #ccc;
   margin-top: 20px;
 }
+.show {
+  display: flex;
+  justify-content: space-around;
+}
